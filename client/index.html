@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pico Park Clone</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #1a1a2e;
+      overflow: hidden;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    canvas { display: block; }
+    #ui-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    #level-banner {
+      text-align: center;
+      padding: 16px;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    #level-banner.show { opacity: 1; }
+    #level-banner .desc {
+      font-size: 14px;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+    #player-list {
+      position: fixed;
+      top: 10px; right: 10px;
+      color: white;
+      font-size: 13px;
+      z-index: 10;
+      background: rgba(0,0,0,0.4);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .player-entry {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 3px 0;
+    }
+    .player-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    #name-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.7);
+    }
+    #name-modal .modal-box {
+      background: #16213e;
+      border: 2px solid #4ECDC4;
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      color: white;
+    }
+    #name-modal h2 { margin-bottom: 16px; font-size: 24px; }
+    #name-modal input {
+      background: #1a1a2e;
+      border: 2px solid #333;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      width: 200px;
+    }
+    #name-modal input:focus { border-color: #4ECDC4; }
+    #name-modal button {
+      display: block;
+      margin: 16px auto 0;
+      padding: 10px 32px;
+      background: #4ECDC4;
+      color: #1a1a2e;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #name-modal button:hover { background: #45B7D1; }
+    #complete-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.6);
+    }
+    #complete-overlay.show { display: flex; }
+    #complete-overlay .msg {
+      font-size: 48px;
+      color: #FFEAA7;
+      font-weight: 900;
+      text-shadow: 0 4px 20px rgba(255,234,167,0.5);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    #controls-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="ui-overlay">
+    <div id="level-banner">
+      <div id="level-title"></div>
+      <div class="desc" id="level-desc"></div>
+    </div>
+  </div>
+  <div id="player-list"></div>
+  <div id="controls-hint">← → Move &nbsp;|&nbsp; Space Jump</div>
+  <div id="complete-overlay"><div class="msg" id="complete-msg"></div></div>
+
+  <div id="name-modal">
+    <div class="modal-box">
+      <h2>🎮 Pico Park Clone</h2>
+      <p style="margin-bottom: 12px; opacity: 0.7;">Enter your name to play</p>
+      <input id="name-input" maxlength="16" placeholder="Your name" autofocus />
+      <button id="name-btn">Play!</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
